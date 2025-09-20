@@ -1,103 +1,60 @@
-// src/pages/BlogList.tsx
-import React from "react";
+// src/pages/Blog.tsx
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { posts as allPosts, Post } from "../data/posts";
-import { Footer } from "../components/Footer";
+import { posts } from "../data/posts";
 
-const container = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.06, delayChildren: 0.08 },
-  },
-};
-const item = { hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } };
-
-export default function BlogList(): JSX.Element {
+export default function Blog() {
   return (
-    <div className="min-h-screen bg-background pb-24">
-      <div className="max-w-6xl mx-auto px-6 pt-24">
-        {/* Header */}
-        <motion.header
-          initial="hidden"
-          animate="visible"
-          variants={container}
-          className="mb-8 text-center"
-        >
-          <motion.h1
-            variants={item}
-            className="text-4xl md:text-5xl font-bold text-foreground"
+    <div className="w-full pt-[10%] pb-[10%] px-[20%]">
+      {/* Top/Bottom 10%, Left/Right 20% padding */}
+      <h1 className="text-4xl font-[500] text-center mb-6">
+        <i className="ri-book-open-fill" style={{ color: "grey" }}></i> Case
+        Studies
+      </h1>
+
+      {/* Bento grid layout */}
+      <div
+        className="
+          grid 
+          grid-cols-1 
+          sm:grid-cols-2 
+          md:grid-cols-3 
+          gap-4 
+          h-[80vh]
+        "
+      >
+        {posts.slice(0, 6).map((post, index) => (
+          <Link
+            to={`/case-study/${post.id}`}
+            key={post.id}
+            className={`group relative rounded-2xl overflow-hidden 
+              shadow-xl hover:shadow-2xl transition-transform transform hover:-translate-y-1
+              ${index === 0 || index === 5 ? "md:row-span-2" : ""} 
+              ${index === 1 ? "md:col-span-2" : ""}
+            `}
           >
-            Blog
-          </motion.h1>
-          <motion.p
-            variants={item}
-            className="mt-2 text-muted-foreground max-w-2xl mx-auto"
-          >
-            Thoughts, tutorials and short notes. Bento-style layout with an
-            applish look — clean cards, soft shadows and subtle glass.
-          </motion.p>
-        </motion.header>
+            {/* image */}
+            <img
+              src={post.image}
+              alt={post.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            />
 
-        {/* Bento grid */}
-        <motion.section
-          initial="hidden"
-          animate="visible"
-          variants={container}
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 auto-rows-fr"
-        >
-          {allPosts.map((post: Post) => {
-            const featured = post.featured ? "md:col-span-2 md:row-span-2" : "";
-            return (
-              <motion.article
-                key={post.slug}
-                variants={item}
-                className={`relative overflow-hidden rounded-2xl border bg-card/60 backdrop-blur-md p-4 shadow-md hover:shadow-xl transition-all ${featured}`}
-              >
-                <Link to={`/blog/${post.slug}`} className="block h-full">
-                  {post.cover ? (
-                    <div className="h-40 md:h-48 w-full rounded-lg overflow-hidden mb-3 bg-muted/10">
-                      <img
-                        src={post.cover}
-                        alt={post.title}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : null}
+            {/* faded gradient overlay behind the text */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent"></div>
 
-                  <div className="flex flex-col h-full">
-                    <div className="flex items-start justify-between gap-2">
-                      <h2 className="text-lg md:text-xl font-semibold text-foreground">
-                        {post.title}
-                      </h2>
-                      <time className="text-xs text-muted-foreground">
-                        {post.date}
-                      </time>
-                    </div>
-
-                    <p className="mt-2 text-sm text-muted-foreground line-clamp-3">
-                      {post.excerpt}
-                    </p>
-
-                    <div className="mt-auto pt-4 flex items-center justify-between">
-                      <span className="inline-block px-3 py-1 text-xs rounded-full bg-muted/20 text-muted-foreground">
-                        Read
-                      </span>
-                      <span className="text-sm font-medium text-primary">
-                        →
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </motion.article>
-            );
-          })}
-        </motion.section>
+            {/* text on top */}
+            <div className="absolute bottom-0 left-0 right-0 p-4">
+              <h2 className="text-xl font-semibold text-white drop-shadow-lg">
+                {post.title}
+              </h2>
+              <p className="text-gray-200 drop-shadow">{post.subtitle}</p>
+              <span className="mt-2 inline-block text-indigo-300 group-hover:underline">
+                Learn More →
+              </span>
+            </div>
+          </Link>
+        ))}
       </div>
-
-      <Footer />
     </div>
   );
 }

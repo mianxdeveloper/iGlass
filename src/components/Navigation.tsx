@@ -22,7 +22,7 @@ export function Navigation() {
     { path: "/about", icon: faUser, label: "About" },
     { path: "/projects", icon: faFolderOpen, label: "Projects" }, // changed
     { path: "/products", icon: faBox, label: "Products" }, // changed
-    { path: "/blog", icon: faPen, label: "Blog" }, // new
+    { path: "/case-study", icon: faPen, label: "Blog" }, // new
   ];
 
   return (
@@ -51,7 +51,9 @@ export function Navigation() {
         <div className="flex items-center gap-2">
           {navItems.map((item) => {
             const active = location.pathname === item.path;
-            const safeId = `tooltip-${item.path.replace(/[^a-zA-Z0-9]/g, "") || "home"}`;
+            const safeId = `tooltip-${
+              item.path.replace(/[^a-zA-Z0-9]/g, "") || "home"
+            }`;
             return (
               <div key={item.path} className="relative group">
                 <Link
